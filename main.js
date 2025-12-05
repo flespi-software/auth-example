@@ -24,29 +24,6 @@ window.addEventListener('message', function (event) {
   }
 })
 
-var req = new XMLHttpRequest()
-req.open('GET', 'https://flespi.io/auth/oauth/providers', true);
-req.onreadystatechange = function() {
-  if (req.readyState == 4) {
-    if(req.status == 200) {
-      var response = JSON.parse(req.responseText)
-      Object.keys(response.result[0]).forEach(function(key,index) {
-        var div = document.createElement('div');
-        div.innerHTML = key;
-        div.className = 'button';
-        div.onclick = function(e) {
-          openUrl(response.result[0][key])
-        };
-        document.body.appendChild(div);
-      });
-      var div = document.createElement('div');
-      div.innerHTML = 'email';
-      div.className = 'button';
-      div.onclick = function(e) {
-        openUrl('https://flespi.io/#/login/')
-      };
-      document.body.appendChild(div);
-	 }
-  }
-};
-req.send(null);
+function login () {
+  openUrl('https://flespi.io/login/#providers')
+}
