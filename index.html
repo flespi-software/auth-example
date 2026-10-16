@@ -2,30 +2,41 @@
 <html lang="en" dir="ltr">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>flespi auth example</title>
     <script type="text/javascript" src="./main.js"></script>
     <style>
       body {
         font-family: arial;
       }
+      .block {
+        margin: 10px 0;
+      }
       #tokens {
         border: 1px solid #ccc;
         padding: 10px;
       }
-      .button {
-        display: inline-block;
-        margin: 10px;
-        cursor: pointer;
-        background: #eee;
-        padding: 5px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
+      .token {
+        word-break: break-all;
+        border-bottom: 1px solid #eee;
+        padding: 5px 0;
+      }
+      .token pre {
+        margin: 5px 0 0;
+        font-size: 12px;
+        color: #555;
       }
     </style>
   </head>
   <body>
     <h1>flespi authorization example</h1>
-    <button onclick="login()">flespi login</button>
+    <div class="block">
+      <button onclick="login()">flespi login</button>
+    </div>
+    <div class="block">
+      <input id="realm" placeholder="realm public id" onkeydown="if (event.key === 'Enter') loginRealm()">
+      <button onclick="loginRealm()">realm login</button>
+    </div>
     <div id="tokens"></div>
   </body>
 </html>
